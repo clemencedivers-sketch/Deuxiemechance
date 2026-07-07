@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#5d7d57" />
+  <meta name="description" content="Suivi quotidien simple et bienveillant" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>Mon élan</title>
+  <style>
+    :root{--bg:#f7f0e6;--card:#fffaf3;--text:#3d3935;--muted:#7f776e;--green:#5d7d57;--green2:#e3eddc;--red:#d46a5c;--soft:#eee5d9;--shadow:0 10px 24px rgba(56,45,32,.12);}
+    *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,#f8efe2,#f4eadc);color:var(--text);padding:18px 14px 80px;}
+    .app{max-width:740px;margin:0 auto}.hero{background:var(--card);border-radius:28px;padding:22px;box-shadow:var(--shadow);margin-bottom:16px}h1{margin:0;font-size:2rem;letter-spacing:-.03em}.sub{color:var(--muted);margin:8px 0 0;line-height:1.35}.datebar{display:flex;gap:8px;align-items:center;margin-top:16px}.datebar input{flex:1;border:0;background:var(--soft);border-radius:14px;padding:12px;font-size:16px;color:var(--text)}button{border:0;border-radius:16px;padding:13px 16px;font-weight:700;font-size:15px;background:var(--green);color:white;box-shadow:0 6px 14px rgba(93,125,87,.22)}button.secondary{background:var(--green2);color:#40583c;box-shadow:none}.card{background:var(--card);border-radius:24px;padding:18px;margin:14px 0;box-shadow:var(--shadow)}h2{font-size:1.15rem;margin:0 0 13px}.grid{display:grid;gap:10px}.item{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:11px;background:#f3eadf;border-radius:18px;padding:10px;min-height:62px}.check{width:44px;height:44px;border-radius:14px;background:#e6dccf;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:transparent;user-select:none}.item.done .check{background:var(--green);color:#fff}.item small{display:block;color:var(--muted);margin-top:2px}.row{display:flex;gap:10px;flex-wrap:wrap}.pill{flex:1;min-width:110px;background:#f3eadf;border-radius:18px;padding:12px;text-align:center}.pill strong{display:block;font-size:1.4rem}.counter{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f3eadf;border-radius:18px;padding:12px;margin-bottom:10px}.counter .controls{display:flex;gap:8px}.round{width:42px;height:42px;padding:0;border-radius:50%;font-size:22px}.water{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.glass{height:52px;border-radius:15px;background:#e6dccf;display:flex;align-items:center;justify-content:center;font-weight:800;color:#a99f92}.glass.done{background:var(--green);color:#fff}.month{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.day{aspect-ratio:1;border-radius:14px;background:#eee5d9;display:flex;align-items:center;justify-content:center;font-weight:700;color:#aaa}.day.good{background:var(--green2);color:#40583c}.day.today{outline:3px solid var(--green)}.field{display:grid;gap:6px;margin-top:10px}.field label{font-weight:700}.field input,.field textarea{border:0;background:#f3eadf;border-radius:16px;padding:13px;font-size:16px;color:var(--text);width:100%}.footer{color:var(--muted);font-size:.9rem;text-align:center;margin-top:18px}.install{position:fixed;left:14px;right:14px;bottom:12px;max-width:740px;margin:auto;display:none;z-index:5}.hidden{display:none!important}
+  </style>
+</head>
+<body>
+<div class="app">
+  <section class="hero">
+    <h1>Mon élan</h1>
+    <p class="sub">Un suivi doux : mobilité, eau, repas, petits pas perso. Pas de jugement, juste des repères.</p>
+    <div class="datebar"><input type="date" id="date"><button class="secondary" id="todayBtn">Aujourd'hui</button></div>
+  </section>
+  <section class="card"><h2>Mes essentiels du jour</h2><div class="grid" id="checks"></div></section>
+  <section class="card"><h2>Kinésithérapie</h2><div class="counter"><div><strong>Exercices kiné</strong><small>Objectif : 2 fois par jour</small></div><div class="controls"><button class="round secondary" data-dec="kine">−</button><span id="kineCount" class="pill" style="min-width:54px;flex:0">0/2</span><button class="round" data-inc="kine">+</button></div></div></section>
+  <section class="card"><h2>Hydratation</h2><p class="sub">5 verres ou repères dans la journée.</p><div class="water" id="water"></div></section>
+  <section class="card"><h2>Mes infos</h2><div class="field"><label for="steps">Pas / activité montre</label><input id="steps" type="number" inputmode="numeric" placeholder="Ex : 6500"></div><div class="field"><label for="weight">Poids (facultatif)</label><input id="weight" type="number" inputmode="decimal" step="0.1" placeholder="Pas obligatoire"></div><div class="field"><label for="note">Note du jour</label><textarea id="note" rows="3" placeholder="Douleur, humeur, fierté, remarque..."></textarea></div></section>
+  <section class="card"><h2>Ce mois-ci</h2><p class="sub">Vert = belle journée remplie. Cercle = aujourd'hui.</p><div class="month" id="month"></div></section>
+  <div class="footer">Données enregistrées uniquement sur ton téléphone.</div>
+</div>
+<button class="install" id="installBtn">Installer l'application</button>
+<script src="app.js"></script>
+</body>
+</html>
